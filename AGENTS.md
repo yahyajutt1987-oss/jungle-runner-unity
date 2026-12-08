@@ -26,6 +26,7 @@
 - If the same Console error appears after two fixes, stop and report it.
 - Never delete assets or scenes. Keep every .meta file next to its asset.
 - Do not run git commit: a human commits.
+- Never run terminal commands (ls, echo, dotnet). To explore files use the file tools; for Unity use the MCP tools.
 
 ## Not now
 No menus, no save system, no multiplayer.
