@@ -25,4 +25,42 @@ public class PlayerTests
 
         Assert.AreEqual(0.96f, maxHeight, 0.05f);
     }
+
+    [Test]
+    public void Pip_Lands_On_Platform1_Top()
+    {
+        var player = new Player { Position = new Vector2(3.6f, 2.0f) };
+        float dt = 1f / 60f;
+        for (int i = 0; i < 300; i++)
+        {
+            player.Update(dt);
+        }
+
+        Assert.AreEqual(0.8f, player.Position.y, 0.01f);
+        Assert.AreEqual(0f, player.Velocity.y, 0.01f);
+        Assert.IsTrue(player.IsOnGround);
+    }
+
+    [Test]
+    public void Pip_Bumps_Head_On_Platform1_Underside()
+    {
+        var player = new Player { Position = new Vector2(3.6f, 0f) };
+        player.Jump();
+
+        float dt = 1f / 60f;
+        float maxHead = 0f;
+        float maxPositionY = 0f;
+
+        for (int i = 0; i < 300; i++)
+        {
+            player.Update(dt);
+            float head = player.Position.y + Tuning.PlayerHeight;
+            if (head > maxHead) maxHead = head;
+            if (player.Position.y > maxPositionY) maxPositionY = player.Position.y;
+        }
+
+        Assert.AreEqual(0.64f, maxHead, 0.02f);
+        Assert.LessOrEqual(maxPositionY, 0.75f);
+        Assert.AreEqual(0f, player.Position.y, 0.001f);
+    }
 }
