@@ -6,6 +6,10 @@ public static class Tuning
     public const float Gravity = 18f;
     public const float JumpSpeed = 5.88f;
 
+    // Guard vision
+    public const float SightRange = 2.2f;
+    public const float LoseRange = 3.0f;
+
     // Pip size (Position is feet / bottom centre)
     public const float PlayerWidth = 0.32f;
     public const float PlayerHeight = 0.48f;
