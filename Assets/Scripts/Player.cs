@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Player
 {
-    public Vector2 Position { get; private set; }
-    public Vector2 Velocity { get; private set; }
+    public Vector2 Position;
+    public Vector2 Velocity;
 
     public bool IsOnGround => Position.y <= 0f;
 
