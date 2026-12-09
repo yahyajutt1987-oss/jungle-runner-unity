@@ -34,6 +34,10 @@ public class Guard : MonoBehaviour
                 break;
             case GuardAction.Chase:
                 direction = (int)Mathf.Sign(pipFeet.x - guardFeet.x);
+                if (IsEdgeAhead(guardFeet))
+                {
+                    break;
+                }
                 transform.position += new Vector3(direction * Tuning.ChaseSpeed * dt, 0f, 0f);
                 break;
             case GuardAction.TurnBack:
@@ -49,7 +53,7 @@ public class Guard : MonoBehaviour
 
         if (probe.y < 0f)
         {
-            return true;
+            return false;
         }
 
         return !IsInsideAnyPlatform(probe);
