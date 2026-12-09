@@ -1,0 +1,71 @@
+using UnityEngine;
+
+public class Guard : MonoBehaviour
+{
+    private GameObject pip;
+    private int direction = 1;
+    private GuardAction currentAction = GuardAction.Patrol;
+
+    private void Start()
+    {
+        pip = GameObject.Find("Pip");
+    }
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+
+        Vector3 guardFeet = transform.position + new Vector3(0f, -Tuning.PlayerHeight * 0.5f, 0f);
+        Vector3 pipFeet = pip.transform.position + new Vector3(0f, -Tuning.PlayerHeight * 0.5f, 0f);
+
+        var senses = new Senses
+        {
+            DistToPlayer = Vector3.Distance(guardFeet, pipFeet),
+            PlayerVisible = true,
+            EdgeAhead = IsEdgeAhead(guardFeet)
+        };
+
+        currentAction = GuardBrain.Decide(senses, currentAction);
+
+        switch (currentAction)
+        {
+            case GuardAction.Patrol:
+                transform.position += new Vector3(direction * Tuning.PatrolSpeed * dt, 0f, 0f);
+                break;
+            case GuardAction.Chase:
+                direction = (int)Mathf.Sign(pipFeet.x - guardFeet.x);
+                transform.position += new Vector3(direction * Tuning.ChaseSpeed * dt, 0f, 0f);
+                break;
+            case GuardAction.TurnBack:
+                direction = -direction;
+                break;
+        }
+    }
+
+    private bool IsEdgeAhead(Vector3 feet)
+    {
+        float probeX = feet.x + direction * Tuning.PlayerWidth * 0.5f + direction * Tuning.EdgeProbe;
+        Vector3 probe = new Vector3(probeX, feet.y - 0.01f, 0f);
+
+        if (probe.y < 0f)
+        {
+            return true;
+        }
+
+        return !IsInsideAnyPlatform(probe);
+    }
+
+    private bool IsInsideAnyPlatform(Vector3 point)
+    {
+        return IsInsidePlatform(point, Tuning.Platform1Left, Tuning.Platform1Top)
+            || IsInsidePlatform(point, Tuning.Platform2Left, Tuning.Platform2Top)
+            || IsInsidePlatform(point, Tuning.Platform3Left, Tuning.Platform3Top);
+    }
+
+    private bool IsInsidePlatform(Vector3 point, float left, float top)
+    {
+        float right = left + Tuning.PlatformWidth;
+        float bottom = top - Tuning.PlatformHeight;
+        return point.x >= left && point.x <= right && point.y >= bottom && point.y <= top;
+    }
+}

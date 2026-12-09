@@ -24,4 +24,9 @@ public static class Tuning
     public const float Platform2Top = 1.5f;
     public const float Platform3Left = 7.4f;
     public const float Platform3Top = 0.8f;
+
+    // Guard
+    public const float PatrolSpeed = 0.6f;
+    public const float ChaseSpeed = 1.1f;
+    public const float EdgeProbe = 0.16f;
 }
