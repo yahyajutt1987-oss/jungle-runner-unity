@@ -5,7 +5,7 @@ public class GameController : MonoBehaviour
     private const float FeetToCenterY = 0.24f;
 
     private PlayerController pipController;
-    private Guard guard;
+    private Guard[] guards;
     private GameObject goal;
 
     private GameResult result = GameResult.Playing;
@@ -13,17 +13,14 @@ public class GameController : MonoBehaviour
     private void Awake()
     {
         GameObject pip = GameObject.Find("Pip");
-        GameObject guardObj = GameObject.Find("Guard");
-        goal = GameObject.Find("Goal");
+        GameObject goalObj = GameObject.Find("Goal");
 
         if (pip != null)
         {
             pipController = pip.GetComponent<PlayerController>();
         }
-        if (guardObj != null)
-        {
-            guard = guardObj.GetComponent<Guard>();
-        }
+        guards = FindObjectsByType<Guard>();
+        goal = goalObj;
     }
 
     private void Update()
@@ -42,13 +39,35 @@ public class GameController : MonoBehaviour
         Vector3 pipPos = pipController.transform.position;
         float pipY = pipPos.y - FeetToCenterY;
 
-        Vector3 guardPos = guard.transform.position;
-        float guardY = guardPos.y - FeetToCenterY;
-
         Vector3 goalPos = goal.transform.position;
         float goalY = goalPos.y - FeetToCenterY;
 
-        result = GameRules.Check(pipPos.x, pipY, guardPos.x, guardY, goalPos.x, goalY);
+        bool hitGuard = false;
+        foreach (var g in guards)
+        {
+            if (g == null)
+            {
+                continue;
+            }
+            Vector3 guardPos = g.transform.position;
+            float guardY = guardPos.y - FeetToCenterY;
+            if (GameRules.Overlaps(pipPos.x, pipY, guardPos.x, guardY))
+            {
+                hitGuard = true;
+                break;
+            }
+        }
+
+        if (hitGuard)
+        {
+            result = GameResult.Lost;
+        }
+        else if (guards.Length > 0)
+        {
+            Vector3 guardPos = guards[0].transform.position;
+            float guardY = guardPos.y - FeetToCenterY;
+            result = GameRules.Check(pipPos.x, pipY, guardPos.x, guardY, goalPos.x, goalY);
+        }
 
         if (result != GameResult.Playing)
         {
@@ -81,9 +100,12 @@ public class GameController : MonoBehaviour
         {
             pipController.Restart();
         }
-        if (guard != null)
+        foreach (var g in guards)
         {
-            guard.Restart();
+            if (g != null)
+            {
+                g.Restart();
+            }
         }
         Time.timeScale = 1f;
         result = GameResult.Playing;

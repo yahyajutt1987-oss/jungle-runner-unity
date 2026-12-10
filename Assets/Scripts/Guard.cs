@@ -6,6 +6,7 @@ public class Guard : MonoBehaviour
     private Vector3 startPosition;
     private int direction = 1;
     private GuardAction currentAction = GuardAction.Patrol;
+    public bool OnFloor;
 
     private void Start()
     {
@@ -59,6 +60,12 @@ public class Guard : MonoBehaviour
     {
         float probeX = feet.x + direction * Tuning.PlayerWidth * 0.5f + direction * Tuning.EdgeProbe;
         Vector3 probe = new Vector3(probeX, feet.y - 0.01f, 0f);
+
+        // Floor guard: hard boundary at patrol area limits (checked before probe.y)
+        if (OnFloor && GameRules.OutsideLimits(probeX, Tuning.FloorGuardMinX, Tuning.FloorGuardMaxX))
+        {
+            return true;
+        }
 
         if (probe.y < 0f)
         {

@@ -33,6 +33,11 @@ public static class Tuning
     public const float ChaseSpeed = 1.1f;
     public const float EdgeProbe = 0.16f;
 
+    // Floor guard patrol limits (Y points up; floor is at y = 0)
+    public const float FloorGuardStartX = 8.0f;
+    public const float FloorGuardMinX = 2.5f;
+    public const float FloorGuardMaxX = 9.0f;
+
     // Goal / lose state
     public const float GoalX = 24.0f;
     public const float GoalY = 1.4f;

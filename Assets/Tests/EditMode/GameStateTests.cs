@@ -51,4 +51,16 @@ public class GameStateTests
             Tuning.GoalX, Tuning.GoalY);
         Assert.AreEqual(GameResult.Lost, result);
     }
+
+    [Test]
+    public void OutsideLimits_BelowMin_IsTrue()
+    {
+        Assert.IsTrue(GameRules.OutsideLimits(2.0f, 2.5f, 9.0f));
+    }
+
+    [Test]
+    public void OutsideLimits_InsideRange_IsFalse()
+    {
+        Assert.IsFalse(GameRules.OutsideLimits(5.0f, 2.5f, 9.0f));
+    }
 }
