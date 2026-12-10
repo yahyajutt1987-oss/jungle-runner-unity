@@ -85,4 +85,19 @@ public class PlayerTests
         Assert.AreEqual(0f, player.Velocity.y, 0.001f);
         Assert.IsTrue(player.IsOnGround);
     }
+
+    [Test]
+    public void Pip_Dropped_On_Platform10_Lands_At_Top()
+    {
+        var player = new Player { Position = new Vector2(23.9f, 3f) };
+        float dt = 1f / 60f;
+        for (int i = 0; i < 300; i++)
+        {
+            player.Update(dt);
+        }
+
+        Assert.AreEqual(1.4f, player.Position.y, 0.01f);
+        Assert.AreEqual(0f, player.Velocity.y, 0.01f);
+        Assert.IsTrue(player.IsOnGround);
+    }
 }

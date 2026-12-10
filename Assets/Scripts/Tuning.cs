@@ -18,12 +18,15 @@ public static class Tuning
     public const float PlatformWidth = 1.28f;
     public const float PlatformHeight = 0.16f;
 
-    public const float Platform1Left = 3.0f;
-    public const float Platform1Top = 0.8f;
-    public const float Platform2Left = 5.2f;
-    public const float Platform2Top = 1.5f;
-    public const float Platform3Left = 7.4f;
-    public const float Platform3Top = 0.8f;
+    public static readonly float[] PlatformLefts =
+        { 3.0f, 5.2f, 7.4f, 9.6f, 11.8f, 14.2f, 16.6f, 18.8f, 21.0f, 23.4f };
+
+    public static readonly float[] PlatformTops =
+        { 0.8f, 1.5f, 0.8f, 1.4f, 2.0f, 1.4f, 0.8f, 1.5f, 2.1f, 1.4f };
+
+    // Camera clamp (units)
+    public static readonly float CameraMinX = 4f;
+    public static readonly float CameraMaxX = 21f;
 
     // Guard
     public const float PatrolSpeed = 0.6f;
@@ -31,7 +34,7 @@ public static class Tuning
     public const float EdgeProbe = 0.16f;
 
     // Goal / lose state
-    public const float GoalX = 8.4f;
-    public const float GoalY = 0.8f;
+    public const float GoalX = 24.0f;
+    public const float GoalY = 1.4f;
     public const float LoseY = -2f;
 }

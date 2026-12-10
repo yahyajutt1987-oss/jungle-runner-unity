@@ -7,9 +7,7 @@ public class Player
 
     public bool IsOnGround { get; private set; }
 
-    private readonly Platform platform1;
-    private readonly Platform platform2;
-    private readonly Platform platform3;
+    private readonly Platform[] platforms;
 
     public Player()
     {
@@ -17,9 +15,13 @@ public class Player
         Velocity = Vector2.zero;
         IsOnGround = true;
 
-        platform1 = new Platform(Tuning.Platform1Left, Tuning.Platform1Top, Tuning.PlatformWidth, Tuning.PlatformHeight);
-        platform2 = new Platform(Tuning.Platform2Left, Tuning.Platform2Top, Tuning.PlatformWidth, Tuning.PlatformHeight);
-        platform3 = new Platform(Tuning.Platform3Left, Tuning.Platform3Top, Tuning.PlatformWidth, Tuning.PlatformHeight);
+        platforms = new Platform[Tuning.PlatformLefts.Length];
+        for (int i = 0; i < Tuning.PlatformLefts.Length; i++)
+        {
+            platforms[i] = new Platform(
+                Tuning.PlatformLefts[i], Tuning.PlatformTops[i],
+                Tuning.PlatformWidth, Tuning.PlatformHeight);
+        }
     }
 
     public void Move(float horizontalInput, float dt)
@@ -65,9 +67,10 @@ public class Player
             return;
         }
 
-        CheckPlatform(platform1, prevFeet, prevHead);
-        CheckPlatform(platform2, prevFeet, prevHead);
-        CheckPlatform(platform3, prevFeet, prevHead);
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            CheckPlatform(platforms[i], prevFeet, prevHead);
+        }
     }
 
     private void CheckPlatform(Platform p, float prevFeet, float prevHead)

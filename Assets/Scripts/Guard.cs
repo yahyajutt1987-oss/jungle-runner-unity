@@ -70,9 +70,14 @@ public class Guard : MonoBehaviour
 
     private bool IsInsideAnyPlatform(Vector3 point)
     {
-        return IsInsidePlatform(point, Tuning.Platform1Left, Tuning.Platform1Top)
-            || IsInsidePlatform(point, Tuning.Platform2Left, Tuning.Platform2Top)
-            || IsInsidePlatform(point, Tuning.Platform3Left, Tuning.Platform3Top);
+        for (int i = 0; i < Tuning.PlatformLefts.Length; i++)
+        {
+            if (IsInsidePlatform(point, Tuning.PlatformLefts[i], Tuning.PlatformTops[i]))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private bool IsInsidePlatform(Vector3 point, float left, float top)
