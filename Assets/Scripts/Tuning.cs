@@ -29,4 +29,9 @@ public static class Tuning
     public const float PatrolSpeed = 0.6f;
     public const float ChaseSpeed = 1.1f;
     public const float EdgeProbe = 0.16f;
+
+    // Goal / lose state
+    public const float GoalX = 8.4f;
+    public const float GoalY = 0.8f;
+    public const float LoseY = -2f;
 }

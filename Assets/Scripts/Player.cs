@@ -27,6 +27,13 @@ public class Player
         Position.x += horizontalInput * Tuning.MoveSpeed * dt;
     }
 
+    public void Restart()
+    {
+        Position = Vector2.zero;
+        Velocity = Vector2.zero;
+        IsOnGround = true;
+    }
+
     public void Jump()
     {
         if (IsOnGround)

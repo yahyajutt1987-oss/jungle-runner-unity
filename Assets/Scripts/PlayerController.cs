@@ -30,4 +30,10 @@ public class PlayerController : MonoBehaviour
 
         transform.position = new Vector3(player.Position.x, player.Position.y + FeetToCenterY, 0f);
     }
+
+    public void Restart()
+    {
+        player.Restart();
+        transform.position = new Vector3(0f, FeetToCenterY, 0f);
+    }
 }

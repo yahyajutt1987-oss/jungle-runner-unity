@@ -63,4 +63,26 @@ public class PlayerTests
         Assert.LessOrEqual(maxPositionY, 0.75f);
         Assert.AreEqual(0f, player.Position.y, 0.001f);
     }
+
+    [Test]
+    public void Restart_Returns_Pip_To_Origin()
+    {
+        var player = new Player { Position = new Vector2(3.6f, 2.0f) };
+        player.Jump();
+
+        float dt = 1f / 60f;
+        for (int i = 0; i < 30; i++)
+        {
+            player.Move(1f, dt);
+            player.Update(dt);
+        }
+
+        player.Restart();
+
+        Assert.AreEqual(0f, player.Position.x, 0.001f);
+        Assert.AreEqual(0f, player.Position.y, 0.001f);
+        Assert.AreEqual(0f, player.Velocity.x, 0.001f);
+        Assert.AreEqual(0f, player.Velocity.y, 0.001f);
+        Assert.IsTrue(player.IsOnGround);
+    }
 }

@@ -3,12 +3,14 @@ using UnityEngine;
 public class Guard : MonoBehaviour
 {
     private GameObject pip;
+    private Vector3 startPosition;
     private int direction = 1;
     private GuardAction currentAction = GuardAction.Patrol;
 
     private void Start()
     {
         pip = GameObject.Find("Pip");
+        startPosition = transform.position;
     }
 
     private void Update()
@@ -44,6 +46,13 @@ public class Guard : MonoBehaviour
                 direction = -direction;
                 break;
         }
+    }
+
+    public void Restart()
+    {
+        transform.position = startPosition;
+        direction = 1;
+        currentAction = GuardAction.Patrol;
     }
 
     private bool IsEdgeAhead(Vector3 feet)
