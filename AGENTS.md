@@ -28,5 +28,8 @@
 - Do not run git commit: a human commits.
 - Never run terminal commands (ls, echo, dotnet). To explore files use the file tools; for Unity use the MCP tools.
 
+## Game
+2D jungle runner, one level of 3 stages (easy 0-100, medium 100-200, hard 200-300), finish line at x 300, about 2-3 minutes. The adventurer (Pip) runs right by himself and jumps. Stamina drains and controls his speed. A werewolf chases him. Logs slow him, thorns kill him, coins add score, energy gifts refill stamina.
+
 ## Not now
-No menus, no save system, no multiplayer.
+No endless mode, no menus beyond the result screen, no multiplayer.
