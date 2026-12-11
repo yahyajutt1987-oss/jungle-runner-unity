@@ -14,6 +14,17 @@ public static class Tuning
     public const float PlayerWidth = 0.32f;
     public const float PlayerHeight = 0.48f;
 
+    // Art display sizes (height in world units; width keeps the sprite ratio).
+    // Each sprite is scaled uniformly so its height equals this value.
+    public const float PlayerArtHeight = 0.6f;
+    public const float GuardianArtHeight = 1.2f;
+    public const float LogArtHeight = 0.32f;
+    public const float ThornArtHeight = 0.2f;
+    public const float CoinArtHeight = 0.28f;
+    public const float BottleArtHeight = 0.34f;
+    public const float LanternArtHeight = 1.4f;
+    public const float BackgroundArtHeight = 6.6f;
+
     // Platforms (1.28 x 0.16)
     public const float PlatformWidth = 1.28f;
     public const float PlatformHeight = 0.16f;

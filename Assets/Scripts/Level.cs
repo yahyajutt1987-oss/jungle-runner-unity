@@ -5,7 +5,11 @@ public class Level : MonoBehaviour
 {
     private const float FeetToCenterY = 0.24f;
 
-    private Sprite itemSprite;
+    [SerializeField] private Sprite logSprite;
+    [SerializeField] private Sprite thornsSprite;
+    [SerializeField] private Sprite coinSprite;
+    [SerializeField] private Sprite bottleSprite;
+
     private Chaser chaser;
     private PlayerController pipController;
     private List<GameObject> itemObjects = new List<GameObject>();
@@ -16,11 +20,6 @@ public class Level : MonoBehaviour
     {
         GameObject pip = GameObject.Find("Pip");
         pipController = pip != null ? pip.GetComponent<PlayerController>() : null;
-        if (pip != null)
-        {
-            var sr = pip.GetComponent<SpriteRenderer>();
-            if (sr != null) itemSprite = sr.sprite;
-        }
         chaser = FindAnyObjectByType<Chaser>();
 
         items = LevelLayout.Build();
@@ -32,12 +31,13 @@ public class Level : MonoBehaviour
             var item = items[n];
             GameObject go = new GameObject(item.Kind.ToString());
             go.transform.SetParent(transform);
-            go.transform.position = new Vector3(item.X, ItemHeight(item.Kind) / 2f, 0f);
+            go.transform.position = new Vector3(item.X, 0f, 0f);
 
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = itemSprite;
-            sr.color = ItemColor(item.Kind);
-            go.transform.localScale = new Vector3(ItemWidth(item.Kind) / 0.32f, ItemHeight(item.Kind) / 0.32f, 1f);
+            sr.sprite = ItemSprite(item.Kind);
+            sr.color = Color.white;
+            float scale = ItemArtHeight(item.Kind) / sr.sprite.bounds.size.y;
+            go.transform.localScale = new Vector3(scale, scale, 1f);
 
             itemObjects.Add(go);
             used.Add(false);
@@ -117,14 +117,25 @@ public class Level : MonoBehaviour
         }
     }
 
-    private static Color ItemColor(ItemKind kind)
+    private Sprite ItemSprite(ItemKind kind)
     {
         switch (kind)
         {
-            case ItemKind.Log: return new Color(0.45f, 0.3f, 0.15f);
-            case ItemKind.Thorns: return new Color(0.8f, 0.1f, 0.1f);
-            case ItemKind.Coin: return new Color(1f, 0.85f, 0.2f);
-            default: return new Color(0.2f, 0.8f, 0.9f);
+            case ItemKind.Log: return logSprite;
+            case ItemKind.Thorns: return thornsSprite;
+            case ItemKind.Coin: return coinSprite;
+            default: return bottleSprite;
+        }
+    }
+
+    private float ItemArtHeight(ItemKind kind)
+    {
+        switch (kind)
+        {
+            case ItemKind.Log: return Tuning.LogArtHeight;
+            case ItemKind.Thorns: return Tuning.ThornArtHeight;
+            case ItemKind.Coin: return Tuning.CoinArtHeight;
+            default: return Tuning.BottleArtHeight;
         }
     }
 }

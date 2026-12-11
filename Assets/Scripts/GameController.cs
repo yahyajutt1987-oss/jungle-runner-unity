@@ -118,7 +118,7 @@ public class GameController : MonoBehaviour
 
         string message = result == GameResult.Won
             ? string.Format("You reached the lantern! Coins {0}. Press R", coinCount)
-            : string.Format("The werewolf caught you! Distance {0}. Press R", (int)caughtPipX);
+            : string.Format("The guardian caught you! Distance {0}. Press R", (int)caughtPipX);
 
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.alignment = TextAnchor.MiddleCenter;
