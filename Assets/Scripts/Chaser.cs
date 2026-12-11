@@ -10,6 +10,7 @@ public class Chaser : MonoBehaviour
     private void Awake()
     {
         FindPip();
+        x = transform.position.x;
     }
 
     private void Update()
