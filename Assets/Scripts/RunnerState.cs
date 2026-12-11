@@ -21,6 +21,11 @@ public class RunnerState
             + (Tuning.MaxRunSpeed - Tuning.MinRunSpeed) * Stamina / Tuning.MaxStamina;
     }
 
+    public float SpeedAt(float x)
+    {
+        return Speed() + Tuning.StageSpeedBonus[Stage(x) - 1];
+    }
+
     public void AddStamina(float amount)
     {
         Stamina += amount;

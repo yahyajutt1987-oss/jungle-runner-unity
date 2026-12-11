@@ -69,4 +69,23 @@ public class RunnerStateTests
 
         Assert.AreEqual(30, state.Score());
     }
+
+    [Test]
+    public void SpeedAt_FullStamina_Includes_Stage_Bonus()
+    {
+        var state = new RunnerState();
+        // Stamina is MaxStamina by default.
+
+        Assert.AreEqual(2.6f, state.SpeedAt(50f), 0.001f);
+        Assert.AreEqual(3.1f, state.SpeedAt(250f), 0.001f);
+    }
+
+    [Test]
+    public void SpeedAt_ZeroStamina_Includes_Stage_Bonus()
+    {
+        var state = new RunnerState();
+        state.Stamina = 0f;
+
+        Assert.AreEqual(1.65f, state.SpeedAt(150f), 0.001f);
+    }
 }

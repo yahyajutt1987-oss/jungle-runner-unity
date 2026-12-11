@@ -57,6 +57,10 @@ public static class Tuning
     public const float Stage2StartX = 100f;
     public const float Stage3StartX = 200f;
 
+    // Stage speed bonus added to runner speed (stage 1, 2, 3)
+    public static readonly float[] StageSpeedBonus =
+        { 0f, 0.25f, 0.5f };
+
     // Chaser (werewolf) tuning
     public static readonly float[] FollowGaps =
         { 3.0f, 1.0f, 0.8f };
@@ -64,7 +68,7 @@ public static class Tuning
     public const int CatchDanger = 2;
     public const float DangerDecayTime = 5f;
     public const float TiredDangerTime = 6f;
-    public const float ChaserMoveSpeed = 3f;
+    public const float ChaserMoveSpeed = 4f;
 
     // Level layout
     public const float LevelStartX = 28f;

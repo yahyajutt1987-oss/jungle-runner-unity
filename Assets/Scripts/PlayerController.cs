@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
 
         State.Update(dt);
 
-        player.Run(State.Speed(), dt);
+        player.Run(State.SpeedAt(player.Position.x), dt);
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
