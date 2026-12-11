@@ -35,11 +35,6 @@ public class Chaser : MonoBehaviour
         x = Mathf.MoveTowards(x, targetX, Tuning.ChaserMoveSpeed * dt);
         transform.position = new Vector3(x, FeetToCenterY, 0f);
 
-        // TEMP: remove when hurdles exist
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            Hit();
-        }
     }
 
     public void Hit()

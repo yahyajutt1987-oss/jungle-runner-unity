@@ -59,10 +59,28 @@ public static class Tuning
 
     // Chaser (werewolf) tuning
     public static readonly float[] FollowGaps =
-        { 3.0f, 1.8f, 0.8f };
+        { 3.0f, 1.0f, 0.8f };
 
-    public const int CatchDanger = 3;
-    public const float DangerDecayTime = 8f;
+    public const int CatchDanger = 2;
+    public const float DangerDecayTime = 5f;
     public const float TiredDangerTime = 6f;
     public const float ChaserMoveSpeed = 3f;
+
+    // Level layout
+    public const float LevelStartX = 28f;
+    public const float LevelEndX = 295f;
+
+    public static readonly float[] BlockSpacing = { 10f, 7f, 5f };
+    public static readonly int[] ThornEvery = { 4, 3, 2 };
+    public static readonly int[] BottleEvery = { 3, 5, 8 };
+
+    // Hurdle / pickup sizes (Y points up; floor is at y = 0)
+    public const float LogWidth = 0.4f;
+    public const float LogHeight = 0.3f;
+    public const float ThornWidth = 0.4f;
+    public const float ThornHeight = 0.15f;
+    public const float PickupSize = 0.24f;
+
+    public const int LogStaminaCost = 10;
+    public const int BottleStamina = 40;
 }

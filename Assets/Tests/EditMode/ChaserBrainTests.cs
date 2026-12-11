@@ -65,4 +65,22 @@ public class ChaserBrainTests
         }
         Assert.IsTrue(brain.Caught);
     }
+
+    [Test]
+    public void TwoHits_Caught()
+    {
+        var brain = new ChaserBrain();
+        brain.Hit();
+        brain.Hit();
+        Assert.IsTrue(brain.Caught);
+    }
+
+    [Test]
+    public void HitThenFiveSeconds_DangerBackToZero()
+    {
+        var brain = new ChaserBrain();
+        brain.Hit();
+        brain.Update(5f, 50f);
+        Assert.AreEqual(0, brain.Danger);
+    }
 }

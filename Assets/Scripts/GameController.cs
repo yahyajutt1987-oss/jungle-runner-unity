@@ -7,6 +7,7 @@ public class GameController : MonoBehaviour
     private PlayerController pipController;
     private Guard[] guards;
     private Chaser chaser;
+    private Level level;
     private GameObject goal;
 
     private GameResult result = GameResult.Playing;
@@ -22,6 +23,7 @@ public class GameController : MonoBehaviour
         }
         guards = FindObjectsByType<Guard>();
         chaser = FindAnyObjectByType<Chaser>();
+        level = FindAnyObjectByType<Level>();
         goal = goalObj;
     }
 
@@ -142,6 +144,10 @@ public class GameController : MonoBehaviour
         if (chaser != null)
         {
             chaser.Restart();
+        }
+        if (level != null)
+        {
+            level.Restart();
         }
         Time.timeScale = 1f;
         result = GameResult.Playing;
