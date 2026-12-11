@@ -966,7 +966,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1605813718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1344,6 +1344,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b583b17009e03749b6cff00da027c8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LanternHollow::PlayerController
+  State:
+    Stamina: 100
+    Coins: 0
 --- !u!1 &1684179212
 GameObject:
   m_ObjectHideFlags: 0
@@ -1430,7 +1433,7 @@ Transform:
   m_GameObject: {fileID: 1684179212}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24, y: 1.64, z: 0}
+  m_LocalPosition: {x: 300, y: 0.24, z: 0}
   m_LocalScale: {x: 1, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1821,7 +1824,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2106735837
 MonoBehaviour:
   m_ObjectHideFlags: 0

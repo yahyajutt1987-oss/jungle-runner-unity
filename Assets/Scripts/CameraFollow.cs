@@ -3,6 +3,7 @@ using UnityEngine;
 public class CameraFollow : MonoBehaviour
 {
     private Transform pip;
+    private Transform floor;
 
     private void LateUpdate()
     {
@@ -13,7 +14,18 @@ public class CameraFollow : MonoBehaviour
             if (pip == null) return;
         }
 
-        float x = Mathf.Clamp(pip.position.x, Tuning.CameraMinX, Tuning.CameraMaxX);
+        if (floor == null)
+        {
+            var floorObj = GameObject.Find("Floor");
+            if (floorObj != null) floor = floorObj.transform;
+        }
+
+        float x = pip.position.x + Tuning.CameraLookAhead;
         transform.position = new Vector3(x, 1.5f, -10f);
+
+        if (floor != null)
+        {
+            floor.position = new Vector3(x, floor.position.y, floor.position.z);
+        }
     }
 }

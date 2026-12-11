@@ -29,6 +29,11 @@ public class Player
         Position.x += horizontalInput * Tuning.MoveSpeed * dt;
     }
 
+    public void Run(float speed, float dt)
+    {
+        Position.x += speed * dt;
+    }
+
     public void Restart()
     {
         Position = Vector2.zero;

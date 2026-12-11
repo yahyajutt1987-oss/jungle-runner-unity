@@ -4,22 +4,23 @@ public class PlayerController : MonoBehaviour
 {
     private const float FeetToCenterY = 0.24f;
 
+    public RunnerState State;
+
     private Player player;
 
     private void Awake()
     {
         player = new Player();
+        State = new RunnerState();
     }
 
     private void Update()
     {
         float dt = Time.deltaTime;
 
-        float horizontal = 0f;
-        if (Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
-        if (Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
+        State.Update(dt);
 
-        player.Move(horizontal, dt);
+        player.Run(State.Speed(), dt);
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour
     public void Restart()
     {
         player.Restart();
+        State.Reset();
         transform.position = new Vector3(0f, FeetToCenterY, 0f);
     }
 }

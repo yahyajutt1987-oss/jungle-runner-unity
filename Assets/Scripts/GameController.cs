@@ -68,6 +68,11 @@ public class GameController : MonoBehaviour
             float guardY = guardPos.y - FeetToCenterY;
             result = GameRules.Check(pipPos.x, pipY, guardPos.x, guardY, goalPos.x, goalY);
         }
+        else
+        {
+            // No active guards: only the goal and LoseY can decide the result.
+            result = GameRules.Check(pipPos.x, pipY, -1000f, 0f, goalPos.x, goalY);
+        }
 
         if (result != GameResult.Playing)
         {
@@ -79,11 +84,31 @@ public class GameController : MonoBehaviour
     {
         if (result == GameResult.Playing)
         {
+            var pipPos = pipController.transform.position;
+            float pipX = pipPos.x;
+
+            int stage = RunnerState.Stage(pipX);
+            string stageName = RunnerState.StageName(stage);
+            int distance = (int)pipX;
+            int coins = pipController.State.Coins;
+            int stamina = (int)pipController.State.Stamina;
+
+            string hud = string.Format("Stage {0} - {1}   Distance {2}/300   Coins {3}   Stamina {4}",
+                stage, stageName, distance, coins, stamina);
+
+            GUIStyle hudStyle = new GUIStyle(GUI.skin.label);
+            hudStyle.alignment = TextAnchor.MiddleLeft;
+            hudStyle.fontSize = 20;
+            Rect hudRect = new Rect(10f, 10f, Screen.width - 20f, 30f);
+            GUI.Label(hudRect, hud, hudStyle);
+
             return;
         }
 
+        int coinCount = pipController != null ? pipController.State.Coins : 0;
+
         string message = result == GameResult.Won
-            ? "You reached the lantern! Press R"
+            ? string.Format("You reached the lantern! Coins {0}. Press R", coinCount)
             : "The werewolf caught you! Press R";
 
         GUIStyle style = new GUIStyle(GUI.skin.label);

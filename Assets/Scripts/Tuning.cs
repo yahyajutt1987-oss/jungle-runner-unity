@@ -39,7 +39,21 @@ public static class Tuning
     public const float FloorGuardMaxX = 9.0f;
 
     // Goal / lose state
-    public const float GoalX = 24.0f;
-    public const float GoalY = 1.4f;
+    public const float GoalX = 300.0f;
+    public const float GoalY = 0f;
     public const float LoseY = -2f;
+
+    // Runner / stamina / camera
+    public const float MaxStamina = 100f;
+    public const float StaminaDrain = 1.5f;
+    public const float MinRunSpeed = 1.4f;
+    public const float MaxRunSpeed = 2.6f;
+    public const int CoinValue = 10;
+
+    // Camera
+    public const float CameraLookAhead = 2f;
+
+    // Stage boundaries (X)
+    public const float Stage2StartX = 100f;
+    public const float Stage3StartX = 200f;
 }
