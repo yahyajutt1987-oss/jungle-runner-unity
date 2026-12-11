@@ -60,7 +60,7 @@ public class GameController : MonoBehaviour
             }
         }
 
-        if (chaser != null && ChaserBrain.Caught(chaser.transform.position.x, pipPos.x))
+        if (chaser != null && chaser.Caught)
         {
             result = GameResult.Lost;
         }

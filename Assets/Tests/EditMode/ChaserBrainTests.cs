@@ -3,38 +3,66 @@ using NUnit.Framework;
 public class ChaserBrainTests
 {
     [Test]
-    public void Decide_ReturnsPounce_WhenGapIsSmall()
+    public void NewBrain_DangerZero_GapThree_NotCaught()
     {
-        Assert.AreEqual(ChaserBrain.ChaserAction.Pounce, ChaserBrain.Decide(0.5f));
-        Assert.AreEqual(ChaserBrain.ChaserAction.Chase, ChaserBrain.Decide(3f));
+        var brain = new ChaserBrain();
+        Assert.AreEqual(0, brain.Danger);
+        Assert.AreEqual(3f, brain.TargetGap(), 0.001f);
+        Assert.IsFalse(brain.Caught);
     }
 
     [Test]
-    public void Speed_ReturnsChaserSpeed_ForChase()
+    public void TwoHits_GapZeroPointEight()
     {
-        Assert.AreEqual(Tuning.ChaserSpeeds[2], ChaserBrain.Speed(ChaserBrain.ChaserAction.Chase, 3), 0.001f);
+        var brain = new ChaserBrain();
+        brain.Hit();
+        brain.Hit();
+        Assert.AreEqual(0.8f, brain.TargetGap(), 0.001f);
     }
 
     [Test]
-    public void NextX_Clamps_At_MaxChaseGap()
+    public void ThreeHits_Caught()
     {
-        float result = ChaserBrain.NextX(0f, 10f, 1, 1f);
-        // Speed(Chase, 1) = 1.7, so 0 + 1.7 = 1.7, clamped to pipX - MaxChaseGap = 10 - 6 = 4.
-        Assert.AreEqual(4f, result, 0.001f);
+        var brain = new ChaserBrain();
+        brain.Hit();
+        brain.Hit();
+        brain.Hit();
+        Assert.IsTrue(brain.Caught);
     }
 
     [Test]
-    public void NextX_Moves_Chaser_Forward()
+    public void HitThenCalm_DangerBackToZero()
     {
-        float result = ChaserBrain.NextX(5f, 8f, 1, 1f);
-        // gap = 3, Decide = Chase, speed = 1.7, 5 + 1.7 = 6.7. Not clamped (minX = 2).
-        Assert.AreEqual(6.7f, result, 0.001f);
+        var brain = new ChaserBrain();
+        brain.Hit();
+        brain.Update(8f, 50f);
+        Assert.AreEqual(0, brain.Danger);
     }
 
     [Test]
-    public void Caught_ReturnsTrue_WhenWithinCatchGap()
+    public void ExhaustedOneDanger_GrowsDanger()
     {
-        Assert.IsTrue(ChaserBrain.Caught(9.8f, 10f));
-        Assert.IsFalse(ChaserBrain.Caught(9f, 10f));
+        var brain = new ChaserBrain();
+        brain.Update(6f, 0f);
+        Assert.AreEqual(1, brain.Danger);
+    }
+
+    [Test]
+    public void Fall_Caught()
+    {
+        var brain = new ChaserBrain();
+        brain.Fall();
+        Assert.IsTrue(brain.Caught);
+    }
+
+    [Test]
+    public void ExhaustedRepeatedly_CaughtAfterEighteenTicks()
+    {
+        var brain = new ChaserBrain();
+        for (int i = 0; i < 18; i++)
+        {
+            brain.Update(1f, 0f);
+        }
+        Assert.IsTrue(brain.Caught);
     }
 }

@@ -1,40 +1,61 @@
 public class ChaserBrain
 {
-    public enum ChaserAction { Chase, Pounce }
+    public int Danger;
 
-    public static ChaserAction Decide(float gap)
+    private float calmTimer;
+    private float tiredTimer;
+
+    public void Hit()
     {
-        if (gap <= Tuning.PounceGap)
-        {
-            return ChaserAction.Pounce;
-        }
-        return ChaserAction.Chase;
+        Danger += 1;
+        calmTimer = 0f;
     }
 
-    public static float Speed(ChaserAction action, int stage)
+    public void Fall()
     {
-        if (action == ChaserAction.Pounce)
-        {
-            return Tuning.PounceSpeed;
-        }
-        return Tuning.ChaserSpeeds[stage - 1];
+        Danger = Tuning.CatchDanger;
     }
 
-    public static float NextX(float chaserX, float pipX, int stage, float dt)
+    public void Update(float dt, float stamina)
     {
-        float gap = pipX - chaserX;
-        chaserX += Speed(Decide(gap), stage) * dt;
-        // Never let the chaser be more than MaxChaseGap behind Pip.
-        float minX = pipX - Tuning.MaxChaseGap;
-        if (chaserX < minX)
+        if (stamina > 0f)
         {
-            chaserX = minX;
+            calmTimer += dt;
+            if (calmTimer >= Tuning.DangerDecayTime && Danger > 0)
+            {
+                Danger -= 1;
+                calmTimer = 0f;
+            }
+            tiredTimer = 0f;
         }
-        return chaserX;
+        else
+        {
+            calmTimer = 0f;
+            tiredTimer += dt;
+            while (tiredTimer >= Tuning.TiredDangerTime)
+            {
+                Danger += 1;
+                tiredTimer -= Tuning.TiredDangerTime;
+            }
+        }
     }
 
-    public static bool Caught(float chaserX, float pipX)
+    public bool Caught => Danger >= Tuning.CatchDanger;
+
+    public float TargetGap()
     {
-        return pipX - chaserX <= Tuning.CatchGap;
+        int index = Danger;
+        if (index > Tuning.FollowGaps.Length - 1)
+        {
+            index = Tuning.FollowGaps.Length - 1;
+        }
+        return Tuning.FollowGaps[index];
+    }
+
+    public void Reset()
+    {
+        Danger = 0;
+        calmTimer = 0f;
+        tiredTimer = 0f;
     }
 }
