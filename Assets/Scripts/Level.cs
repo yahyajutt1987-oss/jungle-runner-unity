@@ -37,7 +37,7 @@ public class Level : MonoBehaviour
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = itemSprite;
             sr.color = ItemColor(item.Kind);
-            go.transform.localScale = new Vector3(ItemWidth(item.Kind), ItemHeight(item.Kind), 1f);
+            go.transform.localScale = new Vector3(ItemWidth(item.Kind) / 0.32f, ItemHeight(item.Kind) / 0.32f, 1f);
 
             itemObjects.Add(go);
             used.Add(false);
