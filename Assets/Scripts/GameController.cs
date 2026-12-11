@@ -6,6 +6,7 @@ public class GameController : MonoBehaviour
 
     private PlayerController pipController;
     private Guard[] guards;
+    private Chaser chaser;
     private GameObject goal;
 
     private GameResult result = GameResult.Playing;
@@ -20,6 +21,7 @@ public class GameController : MonoBehaviour
             pipController = pip.GetComponent<PlayerController>();
         }
         guards = FindObjectsByType<Guard>();
+        chaser = FindAnyObjectByType<Chaser>();
         goal = goalObj;
     }
 
@@ -58,7 +60,11 @@ public class GameController : MonoBehaviour
             }
         }
 
-        if (hitGuard)
+        if (chaser != null && ChaserBrain.Caught(chaser.transform.position.x, pipPos.x))
+        {
+            result = GameResult.Lost;
+        }
+        else if (hitGuard)
         {
             result = GameResult.Lost;
         }
@@ -105,11 +111,12 @@ public class GameController : MonoBehaviour
             return;
         }
 
+        float caughtPipX = pipController != null ? pipController.transform.position.x : 0f;
         int coinCount = pipController != null ? pipController.State.Coins : 0;
 
         string message = result == GameResult.Won
             ? string.Format("You reached the lantern! Coins {0}. Press R", coinCount)
-            : "The werewolf caught you! Press R";
+            : string.Format("The werewolf caught you! Distance {0}. Press R", (int)caughtPipX);
 
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.alignment = TextAnchor.MiddleCenter;
@@ -131,6 +138,10 @@ public class GameController : MonoBehaviour
             {
                 g.Restart();
             }
+        }
+        if (chaser != null)
+        {
+            chaser.Restart();
         }
         Time.timeScale = 1f;
         result = GameResult.Playing;

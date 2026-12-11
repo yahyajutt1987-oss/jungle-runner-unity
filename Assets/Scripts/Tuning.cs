@@ -56,4 +56,14 @@ public static class Tuning
     // Stage boundaries (X)
     public const float Stage2StartX = 100f;
     public const float Stage3StartX = 200f;
+
+    // Chaser (werewolf) tuning
+    public static readonly float[] ChaserSpeeds =
+        { 1.7f, 1.8f, 1.9f };
+
+    public const float PounceSpeed = 2.4f;
+    public const float PounceGap = 1.0f;
+    public const float MaxChaseGap = 6f;
+    public const float ChaserStartGap = 4f;
+    public const float CatchGap = 0.3f;
 }
