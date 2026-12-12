@@ -1,5 +1,5 @@
-# Pip platformer (Unity)
-2D platformer for the Applied AI class. Unity 6 (6000.6), C# 9.
+# Jungle Runner (Unity)
+2D side-scrolling runner for the Applied AI class, a slice of my game briefing "Escape the Ruins". Unity 6 (6000.6), C# 9.
 
 ## Commands (through the Coplay MCP tools)
 - Compile check: read_console. 0 errors, 0 warnings.
@@ -29,7 +29,7 @@
 - Never run terminal commands (ls, echo, dotnet). To explore files use the file tools; for Unity use the MCP tools.
 
 ## Game
-2D jungle runner, one level of 3 stages (easy 0-100, medium 100-200, hard 200-300), finish line at x 300, about 2-3 minutes. The adventurer (Pip) runs right by himself and jumps. Stamina drains and controls his speed. A werewolf chases him. Logs slow him, thorns kill him, coins add score, energy gifts refill stamina.
+2D jungle runner, one level of 3 stages (easy 0-100, medium 100-200, hard 200-300), finish line (lantern) at x 300, about 2-3 minutes. The adventurer (Pip) runs right by himself and jumps with Space; R restarts. Stamina drains and controls his speed. A stone guardian chases him (ChaserBrain): hitting a log costs stamina and brings it right behind him, it drops back after 5 clean seconds, two quick log hits, thorns or staying exhausted too long get him caught. Coins add score, stamina bottles refill stamina. Guard and Guard2 from the class game stay in the scene but inactive.
 
 ## Not now
 No endless mode, no menus beyond the result screen, no multiplayer.
