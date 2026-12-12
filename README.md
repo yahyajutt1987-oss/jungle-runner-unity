@@ -32,7 +32,7 @@ Most of the code was built with an AI coding agent (Cline in VS Code, connected 
 I started from the **class game**: the teacher's *Lantern Hollow* starter project (https://github.com/cssr/lantern-hollow-unity), with Pip, platforms and the guard built step by step with the class prompts. I then changed it to **my own game briefing**, a "Temple Run" style night-jungle runner with a monster chasing the adventurer.
 - The first prompts (setup, movement, platforms, guard) are the class prompts adapted to my project.
 - The later prompts (R1-R3, chaser, level, art) are my own, written in the same five-slot format (Goal / Context / Constraints / Done / Not now).
-- My game briefing: _(add link)_
+- My game briefing: [Escape the Ruins – Game References and Design Analysis](Docs/Escape_the_Ruins-game-briefing.pdf). It planned a Temple Run style runner in ancient ruins with a chasing monster, three levels that get harder and a clear finish instead of an endless run. My slice keeps that: one level with three stages (Easy, Medium, Hard), a guardian chasing the adventurer, faster speed in later stages and a lantern finish. To keep the slice small I left out the lane switching and sliding from the briefing.
 
 ## Agent-built system and its agent type
 **ChaserBrain** (`Assets/Scripts/ChaserBrain.cs`) controls the stone guardian that chases the runner. It is a **model-based reflex agent**: it keeps an internal state (a danger level, a calm timer and a tired timer built from past log hits and the runner's stamina), and uses fixed rules on that state to choose how close to follow and when to catch the runner.
