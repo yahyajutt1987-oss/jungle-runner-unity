@@ -1,6 +1,6 @@
 # Jungle Runner (Unity)
 
-Applied AI final project (W14), by Yahya Jutt.
+Applied AI final project (W14), by Muhammad Yahya.
 A 2D side-scrolling jungle runner set at night. The adventurer runs on his own, you jump over logs and thorns, collect coins and stamina bottles, and try to reach the lantern before the stone guardian catches you.
 Most of the code was built with an AI coding agent (Cline in VS Code, connected to Unity through the Coplay "MCP for Unity" package). All in-game images were made with an AI image tool.
 
@@ -53,7 +53,7 @@ Earlier break checks: `JumpSpeed = 100` made the Player test fail, and emptying 
 - `Assets_generated/`: every AI image the image tool made, kept and rejected (`_v1`, `_v2`)
 
 ## Placeholders (known rough or missing parts)
-- **No running animation yet.** The player is one still image that slides along. A run cycle is planned.
+- **No running animation.** The player is one still image that slides along the ground.
 - **Platforms** are plain stone-coloured rectangles from the class game, not AI art.
 - The **background does not scroll** (it is fixed to the camera, so there is no parallax).
 - **Guard and Guard2** (class-game patrol guards) are still in the scene but switched off.
