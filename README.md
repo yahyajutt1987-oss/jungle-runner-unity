@@ -18,8 +18,8 @@ Most of the code was built with an AI coding agent (Cline in VS Code, connected 
 ## Run steps
 
 ### Option A: packaged build (Windows)
-1. Unzip `Build.zip` (in the submission folder).
-2. Double-click `AI CLASSWORK.exe`. If the window is small, press **Alt+Enter** for fullscreen.
+1. Unzip `Build/Build.zip` (in the submission folder).
+2. Open the `Jungle Runner` folder and double-click `AI CLASSWORK.exe`. If the window is small, press **Alt+Enter** for fullscreen.
 
 ### Option B: from a clean clone
 1. Install **Unity 6000.6.7f1** (Unity 6.6) with Unity Hub. You also need **Git**, because Unity downloads the Coplay MCP package from GitHub.
@@ -63,6 +63,6 @@ Earlier break checks: `JumpSpeed = 100` made the Player test fail, and emptying 
 - The object in the scene is still named **"Werewolf"**, but it shows the stone guardian art (the werewolf design was rejected).
 
 ## AI tools used
-- **Cline** (VS Code) with free Nemotron models, connected to Unity through **Coplay MCP for Unity**. It wrote the game code and tests. Every prompt has its own commit; see `Vibe_coding_log.pdf`.
+- **Cline** (VS Code) with the free Nemotron 3.5 Super VL model (Nemotron 3.5 Lightning for the last prompt only), connected to Unity through **Coplay MCP for Unity**. It wrote the game code and tests. Every prompt that changed code has its own commit; plan-only and failed prompts point to the commit they led to. See `Vibe_coding_log.pdf`.
 - **ChatGPT image generation** for all images; see `Image_log.pdf`.
 - **Claude** (chat assistant) helped write and check prompts, checked the agent's work, cropped and resized the images, and drafted this README; see `AI_chat_log.pdf`.
